@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Louis's Pet Academy 🎉</title>
+    <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Chewy&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================================== */
+        /* === 🎨 VIBRANT COLOR PALETTE (CANDY LAND) & IPHONE 16 STYLE === */
+        /* ================================== */
+        :root {
+            /* 糖果色主题 */
+            --color-primary: #FF69B4; /* Candy Pink (主要互动色/按钮) */
+            --color-secondary: #FFD700; /* Gold/Bright Yellow (强调色/边框) */
+            --color-success: #7CFC00; /* Lawn Green (成功/正确) */
+            --color-danger: #FF4500; /* Orange Red (危险/错误) */
+            --color-background: #E0FFFF; /* Light Cyan/Sky Blue (背景) */
+            --color-card: #FFFFFF; /* 白色卡片 */
+            --color-text: #333333; /* 深灰文字 */
+            --color-retired: #9e9e9e; 
+            --color-deceased: #424242;
+        }
+
+        /* ================================== */
+        /* === ✏️ BASE STYLES & TYPOGRAPHY === */
+        /* ================================== */
+        body {
+            font-family: 'Balsamiq Sans', cursive, sans-serif; /* 儿童友好的圆润字体 */
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-background);
+            color: var(--color-text);
+            /* 模拟手机界面居中 */
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+        
+        /* 标题：使用更醒目的卡通字体和阴影 */
+        h1 {
+            font-family: 'Chewy', cursive; 
+            font-size: 2.5em;
+            text-align: center;
+            color: var(--color-primary);
+            text-shadow: 4px 4px 0 var(--color-secondary); /* 粗黄描边 */
+            border-bottom: 5px dashed var(--color-secondary); /* 虚线分隔线 */
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+
+        /* 游戏容器：积木/卡片效果，为手机优化 */
+        .game-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px;
+            background-color: var(--color-card);
+            border: 5px solid var(--color-primary); /* 粗边框 */
+            box-shadow: 10px 10px 0px rgba(0, 0, 0, 0.15); /* 夸张的 3D 阴影 */
+            border-radius: 30px; /* 大圆角 */
+            overflow: hidden;
+            padding: 25px;
+        }
+
+        /* 屏幕切换 */
+        .screen {
+            display: none;
+        }
+        .screen.active {
+            display: block;
+        }
+        
+        /* ================================== */
+        /* === 🚀 3D BUTTONS & INTERACTION (Jelly Style) === */
+        /* ================================== */
+        button {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px; /* 超级圆角 */
+            cursor: pointer;
+            font-size: 1.1em;
+            transition: all 0.2s;
+            margin: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2); /* 更深的 3D 阴影 */
+            outline: none; 
+        }
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 0 rgba(0, 0, 0, 0.2);
+            opacity: 1; 
+        }
+        button:active {
+            transform: translateY(4px); /* 按压效果 */
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+        }
+        .btn-primary {
+            background-image: linear-gradient(145deg, var(--color-primary), #FFC0CB); /* 粉色渐变 */
+            color: white;
+            box-shadow: 0 6px 0 #D81B60; /* 深粉色的 3D 底部 */
+        }
+        .btn-secondary { 
+            background-image: linear-gradient(145deg, var(--color-secondary), #FFEB3B);
+            color: var(--color-text); 
+            box-shadow: 0 6px 0 #ccaa00; 
+        }
+        .btn-danger { 
+            background-image: linear-gradient(145deg, var(--color-danger), #FF6347);
+            color: white; 
+            box-shadow: 0 6px 0 #cc3700; 
+        }
+        .btn-success { 
+            background-image: linear-gradient(145deg, var(--color-success), #a2ff58);
+            color: var(--color-text); 
+            box-shadow: 0 6px 0 #64a600; 
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+        }
+
+        /* 输入框：更醒目的边框 */
+        #start-screen input, #start-screen select {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0 20px;
+            border: 4px solid var(--color-secondary); /* 粗黄边框 */
+            border-radius: 15px;
+            box-sizing: border-box;
+            font-size: 1.2em;
+            font-family: 'Balsamiq Sans', cursive, sans-serif;
+        }
+
+        /* ================================== */
+        /* === 🏠 CARD & DASHBOARD STYLES === */
+        /* ================================== */
+        .mode-card, #pet-status, .resource-exchange {
+            border-radius: 20px; /* 统一大圆角 */
+            box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.1); /* Lighter card shadow */
+            border: 2px dashed #999; /* 虚线边框增加趣味 */
+            padding: 20px;
+        }
+
+        #dashboard {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+
+        #pet-status {
+            background-color: #e3f2fd;
+            border: 2px solid var(--color-primary);
+        }
+        
+        .pet-card {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .pet-avatar {
+            font-size: 60px; /* 更大的宠物表情符号 */
+            margin-right: 20px;
+            line-height: 1;
+        }
+
+        /* 学习模式：突出单词 */
+        .word-display h2 {
+            font-family: 'Chewy', cursive;
+            font-size: 4em;
+            color: var(--color-primary);
+            text-shadow: 5px 5px 0 var(--color-secondary); /* 粗黄边 */
+            margin: 10px 0;
+        }
+        .word-display p {
+            font-size: 1.4em;
+            margin: 5px 0;
+        }
+        
+        /* Quiz 选项：像糖果一样的选项框 */
+        .quiz-option {
+            background-color: #f8bbd0; /* 浅粉色背景 */
+            background-image: linear-gradient(to right, #f8bbd0, #ffffff);
+            padding: 18px; 
+            margin: 10px 0;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 4px solid var(--color-primary); /* 粗边框 */
+            box-shadow: 3px 3px 0 var(--color-primary); /* 3D 凸出感 */
+            font-size: 1.3em; /* 增大字体 */
+            width: 100%; /* 确保在手机上占满宽度 */
+            text-align: left;
+        }
+        .quiz-option:hover {
+            transform: scale(1.02);
+            box-shadow: 5px 5px 0 var(--color-primary);
+        }
+        .quiz-option.correct {
+            background-image: linear-gradient(to right, var(--color-success), #a2ff58);
+            color: white;
+            border-color: #2e7d32;
+            box-shadow: 3px 3px 0 #2e7d32;
+        }
+        .quiz-option.incorrect {
+            background-image: linear-gradient(to right, var(--color-danger), #ff8c6d);
+            color: white;
+            border-color: #d32f2f;
+            box-shadow: 3px 3px 0 #d32f2f;
+        }
+        .quiz-option:disabled:not(.correct):not(.incorrect) {
+            background-color: #f0f0f0;
+            cursor: default;
+        }
+
+        /* ================================== */
+        /* === 🔔 FLOATING STATUS (GAME UI) === */
+        /* ================================== */
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3); }
+            50% { transform: scale(1.05); box-shadow: 0 8px 15px rgba(255, 69, 0, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3); }
+        }
+        .floating-status {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            background-image: linear-gradient(to right, var(--color-danger), #FF69B4); /* 红粉渐变 */
+            color: white;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            z-index: 1000;
+            font-size: 1.2em;
+            border: 3px solid white;
+            animation: pulse 1.5s infinite; /* 增加脉冲动画 */
+        }
+        
+        /* ================================== */
+        /* === MOBILE OPTIMIZATION (iPhone 16) === */
+        /* ================================== */
+        @media (max-width: 600px) {
+            body {
+                align-items: stretch;
+            }
+            .game-container {
+                margin: 0;
+                padding: 15px;
+                border-radius: 0; 
+                box-shadow: none;
+                border: none;
+            }
+            h1 {
+                font-size: 1.8em;
+                text-shadow: 2px 2px 0 var(--color-secondary);
+            }
+            #dashboard {
+                grid-template-columns: 1fr; 
+                gap: 15px;
+            }
+            button {
+                padding: 15px 15px;
+                font-size: 1em;
+                width: 100%;
+                box-sizing: border-box;
+                margin: 5px 0;
+                border-radius: 15px; /* 手机上稍微小一些 */
+                box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+            }
+            .floating-status {
+                top: 10px;
+                right: 10px;
+                font-size: 1em;
+                padding: 8px 12px;
+            }
+            .pet-avatar {
+                font-size: 48px;
+            }
+            .word-display h2 {
+                font-size: 3em;
+            }
+            .quiz-option {
+                font-size: 1.1em;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Louis's Pet Academy</h1>
+        <div id="floating-status" class="floating-status" style="display: none;">Score: 0 | Active Pets: 0</div>
+
+        <div id="start-screen" class="screen active">
+            <h2>Welcome, future Pet Guardian!</h2>
+            <p>Enter your name to begin your journey and adopt your first companion.</p>
+            <input type="text" id="playerNameInput" placeholder="Enter your name">
+            
+            <button class="btn-primary" id="startGameButton">Start Game</button>
+        </div>
+
+        <div id="pet-selection-screen" class="screen">
+            <h2>Adopt a Pet (Max 10)</h2>
+            <p>Choose a pet to nurture through your vocabulary studies. Only **living creatures** that need care are here!</p>
+            <div id="pet-options-container" style="display: flex; flex-wrap: wrap; justify-content: space-around; gap: 15px;">
+                </div>
+        </div>
+
+        <div id="dashboard-screen" class="screen">
+            <div style="display: flex; justify-content: space-around; margin-bottom: 20px; flex-wrap: wrap;">
+                <button class="btn-primary" id="studyModeButton">📚 Start Study (1 Hour)</button>
+                <button class="btn-primary" id="quizModeButton">🧠 Start Quiz</button>
+                <button class="btn-secondary" id="restButton">⏸️ Take a Break (Get Score)</button>
+            </div>
+
+            <div id="dashboard">
+                <div id="main-activity">
+                    <div class="mode-card">
+                        <p>Your Pet Status and Inventory are on the right.</p>
+                        <p>Click "Start Study" or "Start Quiz" to earn points and care for your pets.</p>
+                        <button class="btn-success" id="adoptNewPetButton" style="margin-top: 20px;">+ Adopt New Pet</button>
+                    </div>
+                </div>
+
+                <div id="pet-management">
+                    <div id="pet-status">
+                        <h2>Pet Status (Max 10)</h2>
+                        <div id="activePetsDisplay"></div>
+                        <div id="retiredPetsDisplay" style="margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px;">
+                            <h3 style="margin-top: 0; color: var(--color-retired); font-size: 1.1em;">Retired Pets (Archived)</h3>
+                            <p id="retiredPetsCount">0</p>
+                        </div>
+                        <div id="deceasedPetsDisplay" style="margin-top: 15px; border-top: 1px dashed #ccc; padding-top: 10px;">
+                            <h3 style="margin-top: 0; color: var(--color-danger); font-size: 1.1em;">Deceased Pets (Record)</h3>
+                            <p id="deceasedPetsCount">0</p>
+                        </div>
+                    </div>
+                    
+                    <div class="resource-exchange">
+                        <h3>Inventory & Exchange</h3>
+                        <p id="currentPoints">Points: 0</p>
+                        <div id="inventoryDisplay"></div>
+                        <p style="font-size: 0.9em; margin-top: 15px; color: #555;">Exchange 10 Points for 1 Unit of Resource.</p>
+                        <div id="exchangeControls">
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="study-screen" class="screen">
+            <div class="mode-card">
+                <h3>📚 Study Mode: Louis's Vocabulary</h3>
+                <p>Listen and read the word, meaning, and example sentence.</p>
+                <div id="wordDisplay" class="word-display">
+                    </div>
+                <button class="btn-danger" id="stopStudyButton" style="margin-top: 20px;">🛑 Stop Study (Go to Dashboard)</button>
+            </div>
+        </div>
+
+        <div id="quiz-screen" class="screen">
+            <div class="mode-card">
+                <h3>🧠 Quiz Mode: Define the Word</h3>
+                <p id="quizStatusText" style="color: var(--color-danger); font-weight: bold; font-size: 1.2em;">Score: 0 / 0</p>
+                <div id="quizQuestion" style="font-size: 1.3em; margin-bottom: 20px;">
+                    </div>
+                <div id="quiz-options">
+                    </div>
+                <div style="margin-top: 20px; display: flex; justify-content: space-around; flex-wrap: wrap;">
+                    <button class="btn-primary" id="nextQuizButton" disabled>➡️ Next Question</button>
+                    <button class="btn-danger" id="stopQuizButton">🛑 Stop Quiz (Go to Dashboard)</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA SECTION ---
+        const WORD_DATA = [
+            // Simplified for brevity, maintaining structure
+            { word: "Ephemeral", meaning: "Lasting for a very short time.", sentence: "The beauty of the ephemeral cherry blossoms is a reminder of fleeting moments.", options: ["Permanent and unchanging.", "Extremely large.", "Difficult to understand."] },
+            { word: "Zenith", meaning: "The time at which something is most powerful or successful.", sentence: "At the zenith of her career, she won every major award.", options: ["The lowest point of development.", "A sudden, catastrophic event.", "A small, insignificant detail."] },
+            { word: "Ubiquitous", meaning: "Present, appearing, or found everywhere.", sentence: "Smartphones have become ubiquitous in modern society.", options: ["Rare and hard to find.", "Occurring only once.", "Hidden from view."] },
+            { word: "Conundrum", meaning: "A confusing and difficult problem or question.", sentence: "The physicist faced a difficult conundrum about the nature of dark matter.", options: ["A simple solution.", "A strong argument.", "A happy coincidence."] },
+            { word: "Voracious", meaning: "Having a very eager approach to an activity.", sentence: "She is a voracious reader, consuming several books a week.", options: ["Slightly interested.", "Slow and careful.", "Feeling sleepy."] },
+            { word: "Equanimity", meaning: "Mental calmness, composure, and evenness of temper, especially in a difficult situation.", sentence: "He faced the crisis with great equanimity.", options: ["Sudden outburst of anger.", "Lack of motivation.", "Excessive enthusiasm."] },
+            { word: "Paradox", meaning: "A seemingly absurd or contradictory statement or proposition which when investigated may prove to be well founded or true.", sentence: "It's a paradox that sitting down can be more exhausting than walking.", options: ["A clear, logical statement.", "A universal truth.", "A simple instruction."] },
+            { word: "Lugubrious", meaning: "Looking or sounding sad and dismal.", sentence: "The old man had a lugubrious expression after the bad news.", options: ["Joyful and excited.", "Neutral and objective.", "Loud and boisterous."] },
+            { word: "Anomaly", meaning: "Something that deviates from what is standard, normal, or expected.", sentence: "The strange reading was considered a statistical anomaly.", options: ["A perfect example.", "A required standard.", "A repetitive pattern."] },
+            { word: "Capricious", meaning: "Given to sudden and unaccountable changes of mood or behavior.", sentence: "The weather in March can be capricious, changing from sun to snow rapidly.", options: ["Predictable and reliable.", "Slow to change.", "Very old-fashioned."] },
+            { word: "Deleterious", meaning: "Causing harm or damage.", sentence: "Smoking has deleterious effects on health.", options: ["Helpful and beneficial.", "Slightly annoying.", "Causing loud noise."] },
+            { word: "Gauche", meaning: "Lacking ease or grace; unsophisticated and socially awkward.", sentence: "His gauche attempt at a joke fell flat at the dinner party.", options: ["Extremely polite.", "Skillful and elegant.", "Very colorful."] },
+            { word: "Hegemony", meaning: "Leadership or dominance, especially by one state or social group over others.", sentence: "The country sought to establish its economic hegemony in the region.", options: ["A lack of central control.", "A diplomatic agreement.", "Complete political equality."] },
+            { word: "Incognito", meaning: "Having one's true identity concealed.", sentence: "The movie star traveled incognito to avoid the paparazzi.", options: ["In full public view.", "Wearing a uniform.", "Using a false name legally."] },
+            { word: "Jejune", meaning: "Naïve, simplistic, and superficial.", sentence: "The report contained only jejune observations and no deep analysis.", options: ["Profound and complex.", "Highly technical.", "Emotionally moving."] },
+            { word: "Laissez-faire", meaning: "A policy or attitude of letting things take their own course, without interfering.", sentence: "The manager's laissez-faire approach meant employees had great freedom.", options: ["Strict, detailed control.", "Constant supervision.", "Mandatory cooperation."] },
+            { word: "Nefarious", meaning: "Wicked or criminal.", sentence: "The villain plotted his nefarious scheme to steal the diamond.", options: ["Completely harmless.", "Slightly mischievous.", "Extremely complicated."] },
+            { word: "Obfuscate", meaning: "To make obscure, unclear, or unintelligible.", sentence: "The politician tried to obfuscate the issue by using confusing language.", options: ["To clarify and simplify.", "To openly declare.", "To apologize for a mistake."] },
+            { word: "Paucity", meaning: "The presence of something only in small or insufficient quantities or amounts; scarcity.", sentence: "There was a paucity of evidence to support the claim.", options: ["An overwhelming abundance.", "A perfect balance.", "A sudden discovery."] },
+            { word: "Quixotic", meaning: "Exceedingly idealistic; unrealistic and impractical.", sentence: "His quixotic quest to save every stray animal failed due to lack of funding.", options: ["Practical and sensible.", "Highly selfish.", "Easily achievable."] },
+            { word: "Recalcitrant", meaning: "Having an obstinately uncooperative attitude toward authority or discipline.", sentence: "The recalcitrant student refused to follow the teacher's instructions.", options: ["Eager to please.", "Quick to apologize.", "Silent and reserved."] },
+            { word: "Stoic", meaning: "A person who can endure pain or hardship without showing their feelings or complaining.", sentence: "He remained stoic despite the news of his financial loss.", options: ["Easily excitable.", "Quick to complain.", "Unable to feel pain."] },
+            { word: "Trenchant", meaning: "Vigorous or incisive in expression or style.", sentence: "The critic's trenchant review exposed the flaws in the movie's plot.", options: ["Mild and inoffensive.", "Long and rambling.", "Highly technical."] },
+            { word: "Unctuous", meaning: "Excessively or ingratiatingly flattering; oily.", sentence: "The salesman's unctuous manner made the customer suspicious.", options: ["Honest and direct.", "Silent and withdrawn.", "Loud and aggressive."] },
+            { word: "Vacillate", meaning: "Alternate or waver between different opinions or actions; be indecisive.", sentence: "She continued to vacillate between the two job offers.", options: ["To decide quickly.", "To firmly hold a belief.", "To argue forcefully."] },
+            { word: "Winsome", meaning: "Attractive or appealing in a fresh, innocent way.", sentence: "Her winsome smile charmed everyone she met.", options: ["Aggressive and intimidating.", "Plain and forgettable.", "Very formal."] },
+            { word: "Yokel", meaning: "An uneducated and unsophisticated person from the countryside.", sentence: "The city dwellers mistakenly dismissed the local as a simple yokel.", options: ["A highly trained specialist.", "A wealthy socialite.", "A sophisticated traveler."] },
+            { word: "Zany", meaning: "Amusingly unconventional and eccentric.", sentence: "The comedian's zany performance kept the audience laughing.", options: ["Boring and repetitive.", "Serious and solemn.", "Highly structured."] },
+            { word: "Ameliorate", meaning: "To make something bad or unsatisfactory better.", sentence: "Aid was sent to ameliorate the suffering of the refugees.", options: ["To make something worse.", "To completely ignore.", "To measure accurately."] },
+            { word: "Bombastic", meaning: "High-sounding but with little meaning; inflated.", sentence: "The speaker's bombastic rhetoric failed to impress the educated crowd.", options: ["Quiet and unassuming.", "Clear and concise.", "Full of factual data."] },
+            { word: "Clandestine", meaning: "Kept secret or done secretively.", sentence: "The agents held a clandestine meeting in the abandoned warehouse.", options: ["Openly announced.", "Performed in public.", "Mandated by law."] },
+            { word: "Debacle", meaning: "A sudden and ignominious failure; a fiasco.", sentence: "The product launch turned into a complete debacle.", options: ["A stunning success.", "A minor inconvenience.", "A simple mistake."] },
+            { word: "Ennui", meaning: "A feeling of listlessness and dissatisfaction arising from a lack of occupation or excitement.", sentence: "The endless routine led to a sense of ennui among the workers.", options: ["Great excitement.", "Intense anger.", "High concentration."] },
+            { word: "Foppish", meaning: "Concerned with his clothes and appearance in an excessive and affected way.", sentence: "He was criticized for his foppish attention to his tailor-made suit.", options: ["Practical and plain.", "Careless about dress.", "Highly athletic."] },
+            { word: "Gregarious", meaning: "Fond of company; sociable.", sentence: "The gregarious student quickly made friends in her new class.", options: ["Shy and withdrawn.", "Mysteriously quiet.", "Very competitive."] },
+            { word: "Hackneyed", meaning: "Lacking significance through having been overused; unoriginal and trite.", sentence: "The movie used a hackneyed plot device that spoiled the ending.", options: ["Fresh and original.", "Difficult to understand.", "Visually stunning."] },
+            { word: "Immutable", meaning: "Unchanging over time or unable to be changed.", sentence: "The laws of physics are immutable.", options: ["Constantly changing.", "Easily forgotten.", "Dependent on location."] },
+            { word: "Juggernaut", meaning: "A huge, powerful, and overwhelming force or institution.", sentence: "The tech company became a commercial juggernaut in the industry.", options: ["A small, startup company.", "A peaceful negotiation.", "A complex legal document."] },
+            { word: "Knell", meaning: "The sound of a bell, especially when rung solemnly for a death or funeral.", sentence: "The announcement sounded the knell of the old era.", options: ["A celebratory cheer.", "A soft melody.", "A loud explosion."] },
+            { word: "Lethargic", meaning: "Affected by lethargy; sluggish and apathetic.", sentence: "The illness left him feeling weak and lethargic.", options: ["Energetic and lively.", "Highly irritable.", "Mentally sharp."] },
+            { word: "Mitigate", meaning: "To make less severe, serious, or painful.", sentence: "They used sandbags to mitigate the damage from the flood.", options: ["To increase the severity.", "To ignore completely.", "To measure accurately."] },
+            { word: "Nostalgia", meaning: "A sentimental longing or wistful affection for the past.", sentence: "Listening to 80s music filled him with a powerful sense of nostalgia.", options: ["Fear of the future.", "Intense hunger.", "A feeling of dizziness."] },
+            { word: "Octogenarian", meaning: "A person who is from 80 to 89 years old.", sentence: "The octogenarian shared wisdom gained over a long life.", options: ["A child prodigy.", "A person turning 100.", "A highly successful politician."] },
+            { word: "Pernicious", meaning: "Having a harmful effect, especially in a gradual or subtle way.", sentence: "The pernicious rumors eventually ruined his reputation.", options: ["Completely harmless.", "Quick and obvious.", "Bright and colorful."] },
+            { word: "Querulous", meaning: "Complaining in a petulant or whining manner.", sentence: "The baby's querulous cries kept the parents awake all night.", options: ["Quiet and peaceful.", "Loud and celebratory.", "Logically arguing."] },
+            { word: "Rancor", meaning: "Bitterness or resentfulness, especially when long-standing.", sentence: "He spoke about his old rival with deep rancor.", options: ["Great affection.", "Mild amusement.", "A simple disagreement."] },
+            { word: "Surreptitious", meaning: "Kept secret, especially because it would not be approved of.", sentence: "She took a surreptitious peek at the answer sheet during the test.", options: ["Open and obvious.", "Strictly illegal.", "Completely honest."] },
+            { word: "Tenuous", meaning: "Very weak or slight.", sentence: "The police had only a tenuous link between the suspect and the crime.", options: ["Strong and unbreakable.", "Visually stunning.", "Mentally stimulating."] },
+            { word: "Undulate", meaning: "Move with a smooth, wavelike motion.", sentence: "The fields of grain began to undulate in the summer breeze.", options: ["To stand perfectly still.", "To move in a straight line.", "To make a sharp, loud noise."] },
+            { word: "Vex", meaning: "To make (someone) feel annoyed, frustrated, or worried.", sentence: "The constant delays began to vex the waiting passengers.", options: ["To calm and soothe.", "To entertain greatly.", "To encourage strongly."] },
+            { word: "Wistful", meaning: "Having or showing a feeling of vague or regretful longing.", sentence: "She looked with a wistful expression at her childhood home.", options: ["Angry and aggressive.", "Joyful and excited.", "Neutral and objective."] },
+            { word: "Xenophobe", meaning: "A person having a dislike of or prejudice against people from other countries.", sentence: "The politician's speech was criticized for containing Xenophobe sentiments.", options: ["A global traveler.", "A person who loves foreign culture.", "A history expert."] },
+            { word: "Yoke", meaning: "To join or link together.", sentence: "The two oxen were put under a yoke to pull the plow.", options: ["To separate into pieces.", "To praise highly.", "To measure distance."] },
+            { word: "Zealous", meaning: "Having or showing great energy or enthusiasm in pursuit of a cause or objective.", sentence: "The zealous supporter cheered the team on despite the score.", options: ["Completely uninterested.", "Very sleepy.", "Slow and methodical."] },
+            { word: "Abate", meaning: "To become less intense or widespread.", sentence: "The storm finally began to abate after three hours.", options: ["To grow stronger.", "To suddenly stop.", "To become hotter."] },
+            { word: "Banal", meaning: "Lacking in originality as to be obvious and boring.", sentence: "The film's plot was disappointingly banal.", options: ["Unique and exciting.", "Difficult to understand.", "Visually stunning."] },
+            { word: "Cajole", meaning: "To persuade someone to do something by sustained coaxing or flattery.", sentence: "He tried to cajole his friend into buying the expensive concert ticket.", options: ["To force someone to do something.", "To openly insult someone.", "To completely ignore."] },
+            { word: "Dichotomy", meaning: "A division or contrast between two things that are or are represented as being opposed or entirely different.", sentence: "There is a sharp dichotomy between the rich and the poor in the city.", options: ["A perfect blend of ideas.", "A complex negotiation.", "A single, unified entity."] },
+            { word: "Ebullient", meaning: "Cheerful and full of energy.", sentence: "The audience was ebullient after the band's performance.", options: ["Quiet and reserved.", "Feeling tired and sad.", "Mentally focused."] },
+            { word: "Fecund", meaning: "Producing or capable of producing an abundance of offspring or new growth; fertile.", sentence: "The rainforest is a fecund environment for plant and animal life.", options: ["Barren and infertile.", "Extremely cold.", "Difficult to see."] },
+            { word: "Garrulous", meaning: "Excessively talkative, especially on trivial matters.", sentence: "The garrulous passenger told the whole story of his life to the driver.", options: ["Quiet and reserved.", "Extremely shy.", "Highly philosophical."] },
+            { word: "Hubris", meaning: "Excessive pride or self-confidence.", sentence: "The hero's fatal flaw was his hubris, which led to his downfall.", options: ["Extreme humility.", "Lack of motivation.", "A sudden, loud noise."] },
+            { word: "Inure", meaning: "To accustom (someone) to something, especially something unpleasant.", sentence: "The soldiers were inured to the hardships of the long campaign.", options: ["Highly sensitive to.", "Unfamiliar with.", "Strongly opposed to."] },
+            { word: "Juxtapose", meaning: "Place or deal with close together for contrasting effect.", sentence: "The artist decided to juxtapose light and shadow in the painting.", options: ["To completely separate.", "To mix thoroughly.", "To remove an item."] },
+            { word: "Languid", meaning: "Slow and relaxed.", sentence: "They spent a languid afternoon lying on the beach.", options: ["Fast and energetic.", "Highly focused.", "Mentally stressful."] },
+            { word: "Mellifluous", meaning: "Sweet or musical; pleasant to hear.", sentence: "The singer's mellifluous voice charmed the crowd.", options: ["Harsh and grating.", "Quiet and barely audible.", "Loud and aggressive."] },
+            { word: "Nonchalant", meaning: "Feeling or appearing casually calm and relaxed.", sentence: "He gave a nonchalant shrug when asked about the test scores.", options: ["Anxious and stressed.", "Extremely serious.", "Quick to anger."] },
+            { word: "Onerous", meaning: "Involving an amount of effort and difficulty that is oppressively burdensome.", sentence: "The task of cleaning the entire house was onerous.", options: ["Easy and simple.", "Highly enjoyable.", "Mentally relaxing."] },
+            { word: "Profligate", meaning: "Recklessly extravagant or wasteful in the use of resources.", sentence: "His profligate spending quickly depleted his inheritance.", options: ["Extremely thrifty.", "Careful and measured.", "Highly intelligent."] },
+            { word: "Rescind", meaning: "Revoke, cancel, or repeal (a law, order, or agreement).", sentence: "The company was forced to rescind the new policy after public outcry.", options: ["To officially approve.", "To postpone indefinitely.", "To strictly enforce."] },
+            { word: "Sanctimonious", meaning: "Making a show of being morally superior to other people.", sentence: "His sanctimonious claims of virtue were quickly exposed as false.", options: ["Truly humble and modest.", "Extremely witty.", "Physically fit."] },
+            { word: "Torpid", meaning: "Mentally or physically inactive; lethargic.", sentence: "After the large meal, he felt torpid and could only nap.", options: ["Energetic and active.", "Highly irritable.", "Mentally sharp."] },
+            { word: "Wane", meaning: "To decrease in vigor, power, or extent; become less powerful.", sentence: "The moon began to wane after the full moon.", options: ["To grow larger.", "To suddenly appear.", "To remain constant."] }
+        ];
+
+        // --- Pet Data (Optimized: Cute, Living Creatures, No Chinese names) ---
+        const PETS = [
+            // Domestic & Common
+            { id: 'puppy', name: 'Puppy', emoji: '🐶' }, { id: 'kitten', name: 'Kitten', emoji: '🐱' }, 
+            { id: 'rabbit', name: 'Bunny', emoji: '🐰' }, { id: 'hamster', name: 'Hamster', emoji: '🐹' }, 
+            { id: 'parrot', name: 'Parrot', emoji: '🦜' }, { id: 'turtle', name: 'Turtle', emoji: '🐢' }, 
+            { id: 'chick', name: 'Chick', emoji: '🐥' }, { id: 'duckling', name: 'Duckling', emoji: '🦆' },
+            { id: 'piglet', name: 'Piglet', emoji: '🐷' }, { id: 'calf', name: 'Calf', emoji: '🐮' },
+            { id: 'lamb', name: 'Lamb', emoji: '🐑' }, { id: 'goat', name: 'Kid', emoji: '🐐' },
+            
+            // Wildlife & Exotic
+            { id: 'cub', name: 'Lion Cub', emoji: '🦁' }, { id: 'tiger_cub', name: 'Tiger Cub', emoji: '🐯' }, 
+            { id: 'panda', name: 'Panda', emoji: '🐼' }, { id: 'koala', name: 'Koala', emoji: '🐨' }, 
+            { id: 'monkey', name: 'Monkey', emoji: '🐒' }, { id: 'fox', name: 'Fox Kit', emoji: '🦊' }, 
+            { id: 'wolf_pup', name: 'Wolf Pup', emoji: '🐺' }, { id: 'bear_cub', name: 'Bear Cub', emoji: '🐻' }, 
+            { id: 'zebra', name: 'Zebra Foal', emoji: '🦓' }, { id: 'giraffe', name: 'Giraffe Calf', emoji: '🦒' },
+            { id: 'elephant_calf', name: 'Elephant Calf', emoji: '🐘' }, { id: 'rhino_calf', name: 'Rhino Calf', emoji: '🦏' }, 
+            { id: 'hippopotamus', name: 'Hippo Calf', emoji: '🦛' }, { id: 'kangaroo', name: 'Joey', emoji: '🦘' }, 
+            { id: 'camel', name: 'Camel', emoji: '🐫' }, { id: 'peacock', name: 'Peacock', emoji: '🦚' }, 
+            { id: 'owl', name: 'Owlet', emoji: '🦉' }, { id: 'bat', name: 'Fruit Bat', emoji: '🦇' },
+            { id: 'swan', name: 'Cygnet', emoji: '🦢' }, { id: 'penguin', name: 'Penguin', emoji: '🐧' },
+
+            // Fantasy & Mythical
+            { id: 'unicorn', name: 'Unicorn', emoji: '🦄' }, { id: 'dragon', name: 'Dragonling', emoji: '🐉' }, 
+            { id: 'fairy', name: 'Fairy', emoji: '🧚' }, { id: 'mermaid', name: 'Mermaid', emoji: '🧜‍♀️' }, 
+            { id: 'elf', name: 'Elf', emoji: '🧝' }, { id: 'ghost_cute', name: 'Cute Ghost', emoji: '👻' },
+            
+            // Sea Creatures & Insects
+            { id: 'fish', name: 'Goldfish', emoji: '🐠' }, { id: 'whale', name: 'Whale Calf', emoji: '🐳' }, 
+            { id: 'dolphin', name: 'Dolphin', emoji: '🐬' }, { id: 'octopus', name: 'Octopus', emoji: '🐙' }, 
+            { id: 'crab', name: 'Crab', emoji: '🦀' }, { id: 'shark', name: 'Baby Shark', emoji: '🦈' }, 
+            { id: 'jellyfish', name: 'Jellyfish', emoji: ' jellyfish' }, { id: 'shrimp', name: 'Shrimp', emoji: '🦐' }, 
+            { id: 'squid', name: 'Squid', emoji: '🦑' }, { id: 'bee', name: 'Honey Bee', emoji: '🐝' }, 
+            { id: 'snail', name: 'Snail', emoji: '🐌' }, { id: 'spider', name: 'Spiderling', emoji: '🕷️' }, 
+            { id: 'butterfly', name: 'Butterfly', emoji: '🦋' }, { id: 'ladybug', name: 'Ladybug', emoji: '🐞' },
+            { id: 'caterpillar', name: 'Caterpillar', emoji: '🐛' }, { id: 'dragonfly', name: 'Dragonfly', emoji: ' libellule' },
+            { id: 'scorpion', name: 'Scorpion', emoji: '🦂' } 
+        ];
+
+        // --- Resource Data ---
+        const RESOURCES = { 
+            'Water': { cost: 10, emoji: '💧' }, 
+            'Food': { cost: 10, emoji: '🍖' }, 
+            'Sunlight': { cost: 10, emoji: '☀️' } 
+        };
+
+        // --- Game State (Initialization) ---
+        let gameData = {
+            playerName: '',
+            score: 0,
+            inventory: { Water: 10, Food: 10, Sunlight: 10 },
+            activePets: [],
+            retiredPets: [],
+            deceasedPets: [],
+            quizSession: {
+                correctAnswers: 0,
+                totalQuestions: 0,
+                currentWord: null,
+                currentQuestionIndex: 0
+            },
+            studySessionTime: 0,
+            dailyConsumptionInterval: null,
+            lastConsumptionTime: Date.now()
+        };
+
+        const PET_RETIREMENT_SCORE = 1000;
+        const PET_DAILY_CONSUMPTION = 1;
+        const MAX_ACTIVE_PETS = 10;
+        const GAME_STORAGE_KEY = 'LouisPetAcademyData';
+
+        // --- SPEECH SYNTHESIS SETUP (Enhanced Voices) ---
+        const synth = window.speechSynthesis;
+        let smoothFemaleVoice = null; // For Study Mode
+        let clearMaleVoice = null;    // For Quiz Mode
+        const speechQueue = [];
+        let isSpeaking = false;
+
+        function findVoice(gender) {
+            const voices = synth.getVoices();
+            const keywords = gender === 'female' ? ['Google US English', 'Zoe', 'Samantha', 'Karen', 'Ting-Ting'] : ['Google US English', 'Daniel', 'Alex', 'Tom', 'Yuri'];
+            
+            // 1. Try to find a high-quality voice by keyword and language (en-US is often clearest)
+            let foundVoice = voices.find(v => v.lang.startsWith('en') && keywords.some(k => v.name.includes(k)));
+
+            // 2. Fallback to a standard US English voice based on gender hint
+            if (!foundVoice) {
+                foundVoice = voices.find(v => v.lang === 'en-US' && v.name.includes(gender === 'female' ? 'Female' : 'Male'));
+            }
+
+            // 3. Absolute fallback
+            return foundVoice || voices.find(v => v.lang.startsWith('en')) || voices[0];
+        }
+
+        function setVoice() {
+            // Wait for voices to be loaded before trying to find them
+            if (synth.getVoices().length > 0) {
+                smoothFemaleVoice = findVoice('female');
+                clearMaleVoice = findVoice('male');
+            }
+        }
+        
+        // Safety call for loading voices
+        if (synth && synth.onvoiceschanged !== undefined) {
+            synth.onvoiceschanged = setVoice;
+        } else if (synth && synth.getVoices().length > 0) {
+            setVoice();
+        }
+
+        function speakText(text, mode) {
+            if (!synth || !synth.getVoices().length) return; 
+
+            // Ensure voices are set before using them
+            if (!smoothFemaleVoice || !clearMaleVoice) {
+                setVoice(); 
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Configuration for smooth and clear reading
+            if (mode === 'study' && smoothFemaleVoice) {
+                utterance.voice = smoothFemaleVoice;
+                utterance.rate = 0.95; // Slightly slower for clarity
+                utterance.pitch = 1.05; // Slightly higher
+            } else if (mode === 'quiz' && clearMaleVoice) {
+                utterance.voice = clearMaleVoice;
+                utterance.rate = 1.0; 
+                utterance.pitch = 1.0; 
+            } else {
+                // Fallback config
+                utterance.voice = smoothFemaleVoice || clearMaleVoice || synth.getVoices()[0];
+                utterance.rate = 1.0;
+                utterance.pitch = 1.0;
+            }
+
+            speechQueue.push(utterance);
+            processQueue();
+        }
+
+        function processQueue() {
+            if (isSpeaking || speechQueue.length === 0) return;
+            isSpeaking = true;
+            const utterance = speechQueue.shift();
+            
+            utterance.onend = () => {
+                isSpeaking = false;
+                processQueue();
+            };
+
+            utterance.onerror = (event) => {
+                console.error('Speech synthesis error:', event);
+                isSpeaking = false;
+                processQueue();
+            };
+            
+            synth.speak(utterance);
+        }
+
+        function cancelSpeech() {
+            if (synth) {
+                synth.cancel();
+                speechQueue.length = 0;
+                isSpeaking = false;
+            }
+        }
+
+
+        // --- UTILITY FUNCTIONS ---
+        function shuffle(array) {
+            let currentIndex = array.length, randomIndex;
+            while (currentIndex !== 0) {
+                randomIndex = Math.floor(Math.random() * currentIndex);
+                currentIndex--;
+                [array[currentIndex], array[randomIndex]] = [
+                    array[randomIndex], array[currentIndex]];
+            }
+            return array;
+        }
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            const targetScreen = document.getElementById(screenId);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+            } else {
+                console.error("Target screen not found:", screenId);
+            }
+            
+            document.getElementById('floating-status').style.display = (screenId === 'start-screen' || screenId === 'pet-selection-screen') ? 'none' : 'block';
+            
+            if (screenId === 'quiz-screen' || screenId === 'study-screen') {
+                cancelSpeech();
+            }
+        }
+
+        function saveGame() {
+            try {
+                localStorage.setItem(GAME_STORAGE_KEY, JSON.stringify(gameData));
+            } catch (e) {
+                console.error("Could not save game to localStorage:", e);
+            }
+        }
+
+        function loadGame() {
+            try {
+                const savedData = localStorage.getItem(GAME_STORAGE_KEY);
+                if (savedData) {
+                    const loadedData = JSON.parse(savedData);
+                    
+                    // FIX: Re-attach Pet class methods to loaded objects
+                    loadedData.activePets = loadedData.activePets.map(p => Object.assign(new Pet(p.type, p.name, p.score, p.needs), p));
+                    loadedData.retiredPets = loadedData.retiredPets.map(p => Object.assign(new Pet(p.type, p.name, p.score, p.needs), p));
+                    loadedData.deceasedPets = loadedData.deceasedPets.map(p => Object.assign(new Pet(p.type, p.name, p.score, p.needs), p));
+
+                    gameData = loadedData;
+                    
+                    // Important: Check consumption right after loading
+                    checkPetConsumption(); 
+                    return true;
+                }
+            } catch (e) {
+                console.error("Could not load game from localStorage:", e);
+            }
+            return false;
+        }
+
+        // --- PET CLASS & ECONOMY ---
+        class Pet {
+            constructor(type, name, score = 0, needs = { Water: 1, Food: 1, Sunlight: 1 }) {
+                this.id = Date.now() + Math.random();
+                this.type = type;
+                this.name = name;
+                this.emoji = PETS.find(p => p.id === type) ? PETS.find(p => p.id === type).emoji : '❓'; // Safety check
+                this.score = score;
+                this.needs = needs;
+                this.retired = false;
+                this.deceased = false;
+            }
+
+            die() {
+                if (this.deceased) return;
+                this.deceased = true;
+                // Move pet from active list to deceased list
+                gameData.activePets = gameData.activePets.filter(p => p.id !== this.id);
+                gameData.deceasedPets.push(this);
+                alert(`Oh no! Your pet ${this.name} (${this.emoji}) has passed away due to lack of care. Death recorded. Time to adopt a new friend and try again!`);
+                saveGame();
+                updateDashboard();
+            }
+            
+            retire() {
+                this.retired = true;
+                gameData.activePets = gameData.activePets.filter(p => p.id !== this.id);
+                gameData.retiredPets.push(this);
+                alert(`Congratulations! Your pet ${this.name} (${this.emoji}) has reached the required score and is now retired (Archived). It no longer needs resources!`);
+                saveGame();
+                updateDashboard();
+            }
+            
+            addScore(points) {
+                if (this.deceased || this.retired) return;
+                this.score += points;
+                if (this.score >= PET_RETIREMENT_SCORE) {
+                    this.retire();
+                }
+                saveGame();
+            }
+        }
+
+        // --- ECONOMY MANAGEMENT ---
+        function buyResource(resourceName) {
+            const cost = RESOURCES[resourceName].cost;
+            if (gameData.score >= cost) {
+                gameData.score -= cost;
+                gameData.inventory[resourceName] = (gameData.inventory[resourceName] || 0) + 1;
+                alert(`Bought 1 ${resourceName}! Points remaining: ${gameData.score}`);
+                saveGame();
+                updateDashboard();
+            } else {
+                alert(`You need ${cost} points to buy 1 ${resourceName}. You only have ${gameData.score}.`);
+            }
+        }
+
+        function checkPetConsumption() {
+            if (gameData.activePets.length === 0) {
+                gameData.lastConsumptionTime = Date.now();
+                saveGame();
+                return;
+            }
+
+            const now = Date.now();
+            const timeElapsed = now - gameData.lastConsumptionTime;
+            const consumptionInterval = 1000 * 60 * 60 * 24; // 24 hours in milliseconds
+
+            const consumptionCycles = Math.floor(timeElapsed / consumptionInterval);
+
+            if (consumptionCycles > 0) {
+                let anyPetDied = false;
+
+                // Loop through each cycle that passed
+                for (let cycle = 0; cycle < consumptionCycles; cycle++) {
+                    let totalNeeded = { Water: 0, Food: 0, Sunlight: 0 };
+                    
+                    // 1. Calculate total resources needed for the cycle from current active pets
+                    gameData.activePets.forEach(pet => {
+                        totalNeeded.Water += PET_DAILY_CONSUMPTION * pet.needs.Water;
+                        totalNeeded.Food += PET_DAILY_CONSUMPTION * pet.needs.Food;
+                        totalNeeded.Sunlight += PET_DAILY_CONSUMPTION * pet.needs.Sunlight;
+                    });
+
+                    // 2. Check if inventory meets the needs for the current cycle
+                    const resourcesSufficient = (gameData.inventory.Water || 0) >= totalNeeded.Water &&
+                                                (gameData.inventory.Food || 0) >= totalNeeded.Food &&
+                                                (gameData.inventory.Sunlight || 0) >= totalNeeded.Sunlight;
+
+                    // 3. Process outcomes
+                    if (resourcesSufficient && gameData.activePets.length > 0) {
+                        // Consume resources
+                        gameData.inventory.Water -= totalNeeded.Water;
+                        gameData.inventory.Food -= totalNeeded.Food;
+                        gameData.inventory.Sunlight -= totalNeeded.Sunlight;
+                    } else if (gameData.activePets.length > 0) {
+                        // Resources insufficient: kill all active pets
+                        const petsToKill = [...gameData.activePets]; // Iterate on copy, modify gameData
+                        petsToKill.forEach(pet => {
+                            pet.die(); 
+                            anyPetDied = true;
+                        });
+                        // Stop further cycles since all pets are gone
+                        break; 
+                    }
+                }
+                
+                // Update last consumption time to 'now'
+                gameData.lastConsumptionTime = now; 
+                
+                if (anyPetDied && consumptionCycles > 0) {
+                    alert(`Attention: ${consumptionCycles} day(s) have passed since you last played. Your pets have been checked for resources.`);
+                }
+
+                saveGame();
+            } 
+            updateDashboard();
+        }
+
+
+        // --- UI RENDER FUNCTIONS ---
+        function updateDashboard() {
+            // Update Floating Status
+            document.getElementById('floating-status').innerHTML = `Score: ${gameData.score} | Active Pets: ${gameData.activePets.length}`;
+
+            // Update Active Pets
+            const activePetsDisplay = document.getElementById('activePetsDisplay');
+            if (gameData.activePets.length === 0) {
+                activePetsDisplay.innerHTML = '<p style="color: var(--color-danger); font-weight: bold;">No active pets. Adopt one now!</p>';
+            } else {
+                activePetsDisplay.innerHTML = gameData.activePets.map(pet => `
+                    <div class="pet-card">
+                        <span class="pet-avatar">${pet.emoji}</span>
+                        <div class="pet-info">
+                            <strong>${pet.name} (LVL ${Math.floor(pet.score / 100) + 1})</strong>
+                            <p>Score: <span style="color: var(--color-primary);">${pet.score} / ${PET_RETIREMENT_SCORE}</span></p>
+                            <p>Needs/Day: 💧${pet.needs.Water} 🍖${pet.needs.Food} ☀️${pet.needs.Sunlight}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Update Retired/Deceased Counts
+            document.getElementById('retiredPetsCount').textContent = gameData.retiredPets.length;
+            document.getElementById('deceasedPetsCount').textContent = gameData.deceasedPets.length;
+
+            // Update Inventory
+            document.getElementById('currentPoints').textContent = `Points: ${gameData.score}`;
+            const inventoryDisplay = document.getElementById('inventoryDisplay');
+            inventoryDisplay.innerHTML = Object.keys(gameData.inventory).map(resource => `
+                <p style="font-weight: bold;">${RESOURCES[resource].emoji} ${resource}: <span style="color: var(--color-success);">${gameData.inventory[resource]}</span></p>
+            `).join('');
+
+            // Update Exchange Controls
+            const exchangeControls = document.getElementById('exchangeControls');
+            exchangeControls.innerHTML = Object.keys(RESOURCES).map(resource => `
+                <div class="exchange-item">
+                    <p>Buy 1 ${RESOURCES[resource].emoji} ${resource} (Cost: 10 Pts)</p>
+                    <button class="btn-success" onclick="buyResource('${resource}')">Buy</button>
+                </div>
+            `).join('');
+        }
+
+        function renderPetSelection() {
+            const petContainer = document.getElementById('pet-options-container');
+            petContainer.innerHTML = PETS.map(pet => {
+                // Check if pet type is adopted, either active, retired, or deceased (to ensure variety)
+                const isAdopted = gameData.activePets.some(p => p.type === pet.id) || gameData.retiredPets.some(p => p.type === pet.id) || gameData.deceasedPets.some(p => p.type === pet.id);
+                const buttonClass = isAdopted ? 'btn-danger' : 'btn-primary';
+                const buttonText = isAdopted ? 'Adopted' : 'Adopt';
+                return `
+                    <div class="mode-card" style="width: 150px; cursor: ${isAdopted ? 'default' : 'pointer'}; opacity: ${isAdopted ? 0.6 : 1.0}; margin-bottom: 20px; padding: 10px; text-align: center;">
+                        <span style="font-size: 50px;">${pet.emoji}</span>
+                        <h3 style="margin: 10px 0; font-size: 1.1em;">${pet.name}</h3>
+                        <p style="font-size: 0.8em; color: #555;">Needs: 💧${1} 🍖${1} ☀️${1}</p>
+                        <button class="${buttonClass}" ${isAdopted ? 'disabled' : ''} onclick="adoptPet('${pet.id}', '${pet.name}')">${buttonText}</button>
+                    </div>
+                `;
+            }).join('');
+        }
+        
+        // --- GAME LOGIC ---
+        function startGame() {
+            const playerName = document.getElementById('playerNameInput').value.trim();
+            if (playerName) {
+                gameData.playerName = playerName;
+                saveGame();
+                renderPetSelection();
+                switchScreen('pet-selection-screen');
+                // Start the hourly pet checking interval
+                startConsumptionInterval(); 
+            } else {
+                alert('Please enter your name to start!');
+            }
+        }
+
+        function startConsumptionInterval() {
+            if (gameData.dailyConsumptionInterval === null) {
+                // Interval is set to 1 hour (for testing, you can change to 1000 * 60 for 1 minute)
+                gameData.dailyConsumptionInterval = setInterval(checkPetConsumption, 1000 * 60 * 60); 
+            }
+        }
+
+        function adoptPet(type, name) {
+            if (gameData.activePets.length >= MAX_ACTIVE_PETS) {
+                 alert(`You have reached the maximum active pet limit of ${MAX_ACTIVE_PETS}!`);
+                 return;
+             }
+
+            const isAdopted = gameData.activePets.some(p => p.type === type) || gameData.retiredPets.some(p => p.type === type) || gameData.deceasedPets.some(p => p.type === type);
+            if (isAdopted) {
+                alert(`You have already adopted this type of pet. Please choose a different type.`);
+                return;
+            }
+
+            const pet = new Pet(type, name);
+            gameData.activePets.push(pet);
+            alert(`You have successfully adopted a ${pet.name} (${pet.emoji})! Time to study and care for it.`);
+            switchScreen('dashboard-screen');
+            updateDashboard();
+        }
+
+        // --- STUDY MODE LOGIC ---
+        let studyStartTime = 0;
+        let studyInterval = null;
+        let wordListForStudy = [];
+        let currentWordIndex = 0;
+
+        function startStudyMode() {
+            if (gameData.activePets.length === 0) {
+                alert("You need at least one active pet before you can start studying!");
+                return;
+            }
+            switchScreen('study-screen');
+            
+            gameData.studySessionTime = 0;
+            
+            wordListForStudy = shuffle([...WORD_DATA]);
+            currentWordIndex = 0;
+
+            displayNextWord();
+            studyStartTime = Date.now();
+            if (studyInterval === null) {
+                studyInterval = setInterval(() => {
+                    gameData.studySessionTime++;
+                    if (gameData.studySessionTime % 10 === 0) { // Change word every 10 seconds
+                        displayNextWord();
+                    }
+                    if (gameData.studySessionTime >= 3600) { // 1 hour limit
+                        stopStudyMode(false);
+                    }
+                }, 1000);
+            }
+        }
+
+        function displayNextWord() {
+            if (currentWordIndex >= wordListForStudy.length) {
+                wordListForStudy = shuffle([...WORD_DATA]);
+                currentWordIndex = 0;
+            }
+            const wordData = wordListForStudy[currentWordIndex];
+            const wordDisplayElement = document.getElementById('wordDisplay');
+
+            // Set the word and details
+            wordDisplayElement.innerHTML = `
+                <h2>${wordData.word}</h2>
+                <p><strong>Meaning:</strong> ${wordData.meaning}</p>
+                <p><strong>Example:</strong> ${wordData.sentence}</p>
+            `;
+            
+            // Full text to speak for comprehensive learning
+            const fullText = `${wordData.word}. Meaning: ${wordData.meaning}. Example sentence: ${wordData.sentence}.`;
+            speakText(fullText, 'study'); // Use 'study' mode for female voice
+
+            currentWordIndex++;
+        }
+
+        function calculateStudyPoints(studyTimeInSeconds) {
+            return Math.floor(studyTimeInSeconds / 30);
+        }
+
+        function stopStudyMode(showReport = true) {
+            clearInterval(studyInterval);
+            studyInterval = null;
+            cancelSpeech();
+            
+            if (showReport) {
+                takeBreak();
+            }
+            switchScreen('dashboard-screen');
+            updateDashboard();
+        }
+
+        // --- QUIZ MODE LOGIC ---
+
+        function startQuizMode() {
+            if (gameData.activePets.length === 0) {
+                alert("You need at least one active pet before you can start quizzing!");
+                return;
+            }
+            switchScreen('quiz-screen');
+            gameData.quizSession = { correctAnswers: 0, totalQuestions: 0, currentWord: null, currentQuestionIndex: 0 };
+            wordListForStudy = shuffle([...WORD_DATA]);
+            currentWordIndex = 0;
+            document.getElementById('nextQuizButton').disabled = true;
+            generateQuizQuestion();
+            updateQuizStatus();
+        }
+
+        function updateQuizStatus() {
+            document.getElementById('quizStatusText').textContent = `Correct: ${gameData.quizSession.correctAnswers} / Total: ${gameData.quizSession.totalQuestions}`;
+        }
+
+        function generateQuizQuestion() {
+            cancelSpeech();
+            document.getElementById('nextQuizButton').disabled = true;
+            
+            if (currentWordIndex >= wordListForStudy.length) {
+                wordListForStudy = shuffle([...WORD_DATA]);
+                currentWordIndex = 0;
+            }
+            
+            const wordData = wordListForStudy[currentWordIndex];
+            
+            // Generate options with one correct answer and three distractors
+            let options = shuffle([
+                { text: wordData.meaning, isCorrect: true },
+                ...wordData.options.slice(0, 3).map(opt => ({ text: opt, isCorrect: false }))
+            ]);
+
+            gameData.quizSession.currentWord = wordData;
+            gameData.quizSession.totalQuestions++;
+
+            const questionText = `What is the meaning of the word: <strong>${wordData.word}</strong>?`;
+            document.getElementById('quizQuestion').innerHTML = questionText;
+            
+            speakText("What is the meaning of the word: " + wordData.word + "?", 'quiz'); // Use 'quiz' mode for male voice
+
+            const quizOptionsContainer = document.getElementById('quiz-options');
+            quizOptionsContainer.innerHTML = options.map((opt, index) => 
+                `<button class="quiz-option" data-correct="${opt.isCorrect}" data-index="${index}">${opt.text}</button>`
+            ).join('');
+            
+            // FIX: Re-add the event listener for new buttons generated in quiz mode
+            quizOptionsContainer.querySelectorAll('.quiz-option').forEach(button => {
+                button.addEventListener('click', handleQuizAnswer);
+            });
+
+            currentWordIndex++;
+            updateQuizStatus();
+        }
+
+        function handleQuizAnswer(event) {
+            const selectedButton = event.target;
+            const isCorrect = selectedButton.getAttribute('data-correct') === 'true';
+            
+            // Check if already answered
+            if (selectedButton.disabled) return;
+
+            // Disable all buttons in the set
+            selectedButton.parentNode.querySelectorAll('.quiz-option').forEach(button => {
+                button.disabled = true;
+            });
+
+            if (isCorrect) {
+                gameData.quizSession.correctAnswers++;
+                selectedButton.classList.add('correct');
+                speakText("Correct!", 'quiz');
+            } else {
+                selectedButton.classList.add('incorrect');
+                // Highlight the correct answer
+                selectedButton.parentNode.querySelector('[data-correct="true"]').classList.add('correct');
+                speakText("Incorrect. The correct meaning is " + gameData.quizSession.currentWord.meaning, 'quiz');
+            }
+            
+            document.getElementById('nextQuizButton').disabled = false;
+            updateQuizStatus();
+        }
+
+        function stopQuizMode() {
+            cancelSpeech();
+            takeBreak(); // End quiz and generate report
+            switchScreen('dashboard-screen');
+        }
+
+        // --- SCORE & PET REWARD ---
+
+        function takeBreak() {
+            const quizPoints = gameData.quizSession.correctAnswers * 5;
+            const studyPoints = calculateStudyPoints(gameData.studySessionTime);
+            const totalPointsEarned = quizPoints + studyPoints;
+            gameData.score += totalPointsEarned;
+
+            if (gameData.activePets.length > 0 && totalPointsEarned > 0) {
+                const pointsPerPet = Math.max(1, Math.floor(totalPointsEarned / gameData.activePets.length));
+                gameData.activePets.forEach(pet => {
+                    pet.addScore(pointsPerPet);
+                });
+            }
+
+            alert(`--- BREAK & SCORE REPORT ---\n
+Quiz Correct Answers: ${gameData.quizSession.correctAnswers}\n
+Study Time: ${Math.floor(gameData.studySessionTime / 60)} minutes\n
+
+Points Earned This Session: ${totalPointsEarned}\n
+Total Score: ${gameData.score}\n
+
+Time to check your Pet Status and use your points!`);
+
+            gameData.quizSession = { correctAnswers: 0, totalQuestions: 0, currentWord: null, currentQuestionIndex: 0 };
+            gameData.studySessionTime = 0;
+            saveGame();
+            updateDashboard();
+        }
+
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize speech settings early
+            if (synth && synth.onvoiceschanged === undefined && synth.getVoices().length > 0) {
+                setVoice();
+            }
+
+            if (loadGame()) {
+                // If game loads successfully, check current screen and start interval
+                if (gameData.activePets.length > 0 || gameData.retiredPets.length > 0 || gameData.deceasedPets.length > 0) {
+                    switchScreen('dashboard-screen');
+                } else {
+                    // If no pets but game data exists (e.g., score), go to adoption screen
+                    switchScreen('pet-selection-screen');
+                }
+                startConsumptionInterval(); // Ensure interval starts on load
+            } else {
+                switchScreen('start-screen');
+            }
+            
+            // *** FIX: Ensure all event listeners are correctly attached and working ***
+            // Start Screen
+            const startGameButton = document.getElementById('startGameButton');
+            if (startGameButton) {
+                startGameButton.addEventListener('click', startGame);
+            } else { console.error("Missing startGameButton"); }
+
+            // Dashboard Screen
+            const adoptNewPetButton = document.getElementById('adoptNewPetButton');
+            if (adoptNewPetButton) {
+                adoptNewPetButton.addEventListener('click', () => {
+                     if (gameData.activePets.length >= MAX_ACTIVE_PETS) {
+                         alert(`You have reached the maximum active pet limit of ${MAX_ACTIVE_PETS}!`);
+                         return;
+                     }
+                     renderPetSelection();
+                     switchScreen('pet-selection-screen');
+                });
+            } else { console.error("Missing adoptNewPetButton"); }
+
+
+            const studyModeButton = document.getElementById('studyModeButton');
+            if (studyModeButton) {
+                studyModeButton.addEventListener('click', startStudyMode);
+            } else { console.error("Missing studyModeButton"); }
+
+            const quizModeButton = document.getElementById('quizModeButton');
+            if (quizModeButton) {
+                quizModeButton.addEventListener('click', startQuizMode);
+            } else { console.error("Missing quizModeButton"); }
+            
+            const restButton = document.getElementById('restButton');
+            if (restButton) {
+                restButton.addEventListener('click', takeBreak);
+            } else { console.error("Missing restButton"); }
+
+            // Study Screen
+            const stopStudyButton = document.getElementById('stopStudyButton');
+            if (stopStudyButton) {
+                stopStudyButton.addEventListener('click', () => stopStudyMode(true));
+            } else { console.error("Missing stopStudyButton"); }
+
+            // Quiz Screen
+            const stopQuizButton = document.getElementById('stopQuizButton');
+            if (stopQuizButton) {
+                stopQuizButton.addEventListener('click', stopQuizMode);
+            } else { console.error("Missing stopQuizButton"); }
+
+            const nextQuizButton = document.getElementById('nextQuizButton');
+            if (nextQuizButton) {
+                nextQuizButton.addEventListener('click', generateQuizQuestion);
+            } else { console.error("Missing nextQuizButton"); }
+
+            // Initial render call for safety
+            updateDashboard();
+        });
+
+    </script>
+
+</body>
+</html>
